@@ -1,0 +1,21 @@
+truth	url	source
+ok	https://example.com/	control
+ok	https://news.ycombinator.com/item?id=44965150	control
+ok	https://medium.com/@liran.tal/a-suggested-approach-for-your-next-project-rdd-readme-driven-development-5fc64c7845db	routes: curl 403, browser.py opens
+ok	https://brunch.co.kr/@graypool/2823	routes: curl login loop, browser.py opens
+ok	https://lobste.rs/s/7ke9cs/know_thine_enemy_critical_engagement	routes: curl Anubis, browser.py opens
+ok	https://x.com/philhchen/status/2072793818945167475	routes: browser.py opens without login
+ok	https://www.reddit.com/r/LocalLLaMA/	attach-test 2026-11-29: Prove your humanity; checked 2026-11-29 headless: subreddit listing after js_challenge
+authwall	https://www.linkedin.com/in/williamhgates/	attach-test: authwall/999 after a few views
+ok	https://www.producthunt.com/p/general/what-can-your-ai-agent-do-without-asking-you-first	routes 2026-11-13: Cloudflare security check; checked 2026-11-29: discussion body present
+challenge	https://www.1point3acres.com/interview/thread/1181599	routes: Cloudflare 403 for curl and browser.py; checked 2026-11-29: Cloudflare 보안 확인 수행 중 (403)
+blocked	https://www.elevenforum.com/t/meta-introducing-muse-personal-ai-agent.49329/	routes: Sorry, you've been blocked
+blocked	https://www.inc.com/jason-aten/metas-new-muse-ai-agent-read-my-private-messages-i-never-asked-it-to/91408202	routes: curl and browser.py 403
+blocked	https://www.fastcompany.com/3014018/the-rise-of-the-diy-data-scientist	routes: curl and browser.py 403
+challenge	https://support.mozilla.org/en-US/questions/1441175	routes: Client Challenge
+ok	https://pmc.ncbi.nlm.nih.gov/articles/PMC2655910/	routes: reCAPTCHA; checked 2026-11-29: article body present (203)
+challenge	https://www.issoh.co.jp/md/tech/11969	routes: SECURITY CHECK
+authwall	https://zhuanlan.zhihu.com/p/2021968621920864003	routes: 403 code 40362, login required
+authwall	https://www.skool.com/learn-ai/has-anyone-else-been-playing-with-andrej-karpathys-llm-wiki-idea-from-the-gist-he-dropped-this-month	routes: redirects to /about, login required
+blocked	https://www.forbes.com/sites/paulbaier/2026/03/22/2-reasons-i-turned-off-my-openclaw-my-personal-ai-assistant/	routes: browser.py 140 chars, bot block
+ok	https://linux.do/t/topic/1951277	routes: Cloudflare 403 curl, browser.py login screen; checked 2026-11-29: topic body present

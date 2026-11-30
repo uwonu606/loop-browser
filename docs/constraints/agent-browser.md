@@ -1,7 +1,7 @@
 # agent-browser — constraint one-pager
 2026-11-29
 
-**defining constraint** agent loop는 사람 없이 끝까지 돈다 — 막는 것(봇 방어·접힘·rate limit·만료)은 브라우저 층이 넘기거나, 넘지 못하면 기계가 읽을 상태로 돌려준다. 막힌 페이지를 본문으로 돌려주지 않는다. — 보는 곳: `open` 하나의 결과(`ok`와 본문 파일, 또는 `challenge`·`blocked`·`authwall`·`ratelimited`·`partial`) · 쳐내는 것: 작업 중 사람 넘김, 막힌 화면을 성공으로 돌려주기, 사람이 보는 창을 앞세우기 · 출처: "막힌 곳은 우회하지 않는다"를 놓고 "보통 Chrome처럼 보인다"를 강화 / 사용자 결정 2026-11-29("봇 방어 우회 같은 기능과 사람이 에이전트 작업 중에 끼어들지 않고 에이전트 loop에 적합한 방식으로"), Chrome DevTools MCP #2199(modal 뒤에서 tool이 계속 성공을 돌려줌)
+**defining constraint** agent loop는 사람 없이 끝까지 돈다. loop를 막는 것(봇 방어·접힘·rate limit·만료)은 브라우저 층이 넘기거나, 넘지 못하면 기계가 읽을 상태로 돌려준다. 막힌 페이지를 본문으로 돌려주지 않는다. — 보는 곳: `open` 하나의 결과(`ok`와 본문 파일, 또는 `challenge`·`blocked`·`authwall`·`ratelimited`·`partial`) · 쳐내는 것: 작업 중 사람 넘김, 막힌 화면을 성공으로 돌려주기, 사람이 보는 창을 앞세우기 · 출처: "막힌 곳은 우회하지 않는다"를 놓고 "보통 Chrome처럼 보인다"를 강화 / 사용자 결정 2026-11-29("봇 방어 우회 같은 기능과 사람이 에이전트 작업 중에 끼어들지 않고 에이전트 loop에 적합한 방식으로"), Chrome DevTools MCP #2199(modal 뒤에서 tool이 계속 성공을 돌려줌)
 
 **본질** (제약 → 성질 · 판정 · 근거)
 - 로그인 상태는 사람이 loop 밖에서 한 번 만들고 agent는 물려받는다 → 비밀번호 없이 Google 로그인 같은 관문 뒤를 연다 · 살아남음 · 이전 비공개 저장소 7ad859d
@@ -22,24 +22,24 @@
 - 읽기는 headless로 한다 — HeadlessChrome UA를 덮어 써야 했고 agent-chrome은 headed로 갔다. 빼도 사라지는 성질이 없다
 
 **방향**
-- 할 것: 막힘 판정 — 돌려준 페이지가 본문인지 관문(Cloudflare·reCAPTCHA·authwall·429)인지 가려 상태로 돌려준다 (첫 진입점) — 막힌 페이지를 본문으로 돌려주지 않는다 · dig `browser.py:189-201`(관문 화면도 종료 0), attach-test Reddit 240자 200
-- 할 것: 막힘 시험대 — routes에서 막혔던 호스트를 고정 목록으로 두고, 바꾸기 전과 뒤를 같은 기계·같은 IP에서 잰다 — 우회 기법이 빨리 낡으므로 낡은 것을 숫자로 안다 · dig routes-all, agent-browser #120
+- 할 것: 막힘 판정 — 돌려준 페이지가 본문인지 관문(Cloudflare·reCAPTCHA·authwall·429)인지 판정해 상태로 돌려준다 (첫 진입점) — 막힌 페이지를 본문으로 돌려주지 않는다 · dig `browser.py:189-201`(관문 화면도 종료 0), attach-test Reddit 240자 200
+- 할 것: 막힘 시험대 — routes에서 막혔던 호스트를 고정 목록으로 두고, 바꾸기 전과 뒤를 같은 기계·같은 IP에서 잰다 — 우회 기법이 빨리 낡으므로, 어느 기법이 낡았는지를 숫자로 안다 · dig routes-all, agent-browser #120
 - 할 것: 엔진 사다리 — 관문이면 다음 칸으로 넘긴다(보통 Chromium → 탐지 지점을 고친 Playwright fork → Firefox 기반 stealth → 다른 IP). 엔진은 갈아 끼우는 칸이다 — 넘기는 일은 층이 한다 · dig non-chromium Q4·Q5
 - 할 것: 속도 조절을 층 안에 — 호스트마다 간격·쉼, 429는 `ratelimited(retry-after)` — loop가 쉴 때를 안다 · routes reddit
 - 할 것: 끝까지 펼쳐 읽기 — 접힌 답글·다음 쪽, 못 펼친 것은 `partial` — 덜 받은 것을 다 받은 것처럼 돌려주지 않는다 · routes 접힘 23줄
 - 쳐낼 것: 작업 중 사람 넘김(캡차를 사람이 풀기, 창에서 다시 로그인) — defining constraint · dig access.md 4칸
-- 쳐낼 것: Chromium 소스 fork를 혼자 유지하기 — build 3~6시간·rebase 2~4주, 처음엔 남이 고친 엔진을 칸에 끼운다 · dig M17
-- 쳐낼 것: 평소 Chrome·profile에 붙기 — 연결마다 허락 창(Chrome DevTools MCP #825), 평소 창에 친 키가 agent가 몰던 페이지로 들어간 사고(claude-code #89148) · 본질 "평소 Chrome·profile과 떨어진 profile"
-- 쳐낼 것: token 줄이기·포커스·여러 agent 공유를 진입점으로 — 공식이 따라잡는 중 · Playwright MCP v0.0.76·v0.0.84·v0.0.85, Chrome DevTools MCP v1.8.0·v1.14.0
+- 쳐낼 것: Chromium 소스 fork를 혼자 유지하기 — build 3~6시간·rebase 2~4주, 처음에는 남이 고친 엔진을 칸에 끼운다 · dig M17
+- 쳐낼 것: 평소 Chrome·profile에 붙기 — 연결마다 허락 창(Chrome DevTools MCP #825), 평소 창에 친 키가 agent가 몰던 페이지로 들어간 사고(claude-code #89148) · 본질의 "평소 Chrome·profile과 떨어진 profile"
+- 쳐낼 것: token 줄이기·포커스·여러 agent 공유를 진입점으로 삼기 — 공식 도구가 따라잡는 중이다 · Playwright MCP v0.0.76·v0.0.84·v0.0.85, Chrome DevTools MCP v1.8.0·v1.14.0
 
 **변경 규칙** (이 프로젝트의 이력에서 뽑은 것부터, 선례에서 빌린 것은 그다음)
 - 막힘을 고칠 때 규칙을 놓지 않고 구현을 바꾼다 — 이전 비공개 저장소 7ad859d
-- 쓰이지 않게 된 장치는 걷어 내고 필요해지면 그때 다시 만든다 — 이전 비공개 저장소 c76eec2
+- 쓰이지 않게 된 장치는 빼고, 필요해지면 그때 다시 만든다 — 이전 비공개 저장소 c76eec2
 - 위험이 쓰는 본인에게만 가는 판단은 도구가 대신 내리지 않는다 — 이전 비공개 저장소 7a2d9be
 - 커밋 본문에 잰 것과 안 잰 것을 나눠 적는다 — 이전 비공개 저장소 0ebbd85·7ad859d·2a18c7a
 - 재현 없이는 바꾸지 않는다 — Playwright MCP #1788, Chrome DevTools MCP #2621
 - 바꾸기 전과 뒤를 같은 시험대·같은 기계·같은 IP에서 잰다 — 방향의 "막힘 시험대"(agent)
-- 새 칸(엔진·옵션)은 flag 뒤에 넣고 수요·사용량을 본 뒤 기본값으로 — Chrome DevTools MCP #1004·#1019. 이 프로젝트는 수요·사용량 자리에 시험대 숫자를 둔다(agent가 고쳐 적용 — 쓰는 사람이 한 사람이라 수요·사용량이 없다)
+- 새 칸(엔진·옵션)은 flag 뒤에 넣고 수요·사용량을 본 뒤 기본값으로 — Chrome DevTools MCP #1004·#1019. 이 프로젝트는 수요·사용량 대신 시험대 숫자를 본다(agent가 고쳐 적용했다. 쓰는 사람이 한 사람이라 수요·사용량이 없다)
 - 큰 결과는 응답이 아니라 파일로 — Chrome DevTools MCP design-principles
 - 실패를 성공이라 보고하지 않는다 — agent-browser #1504
 

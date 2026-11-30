@@ -23,7 +23,7 @@
 
 **방향**
 - 할 것: 막힘 판정 — 돌려준 페이지가 본문인지 관문(Cloudflare·reCAPTCHA·authwall·429)인지 판정해 상태로 돌려준다 (첫 진입점) — 막힌 페이지를 본문으로 돌려주지 않는다 · dig `browser.py:189-201`(관문 화면도 종료 0), attach-test Reddit 240자 200
-- 할 것: 막힘 시험대 — routes에서 막혔던 호스트를 고정 목록으로 두고, 바꾸기 전과 뒤를 같은 기계·같은 IP에서 잰다 — 우회 기법이 빨리 낡으므로, 어느 기법이 낡았는지를 숫자로 안다 · dig routes-all, agent-browser #120
+- 할 것: 막힘 시험대 — routes에서 막혔던 호스트를 고정 목록으로 두고, 바꾸기 전과 뒤를 같은 기계·같은 IP에서 잰다 — 우회 기법이 빨리 낡으므로, 낡은 것을 숫자로 안다 · dig routes-all, agent-browser #120
 - 할 것: 엔진 사다리 — 관문이면 다음 칸으로 넘긴다(보통 Chromium → 탐지 지점을 고친 Playwright fork → Firefox 기반 stealth → 다른 IP). 엔진은 갈아 끼우는 칸이다 — 넘기는 일은 층이 한다 · dig non-chromium Q4·Q5
 - 할 것: 속도 조절을 층 안에 — 호스트마다 간격·쉼, 429는 `ratelimited(retry-after)` — loop가 쉴 때를 안다 · routes reddit
 - 할 것: 끝까지 펼쳐 읽기 — 접힌 답글·다음 쪽, 못 펼친 것은 `partial` — 덜 받은 것을 다 받은 것처럼 돌려주지 않는다 · routes 접힘 23줄

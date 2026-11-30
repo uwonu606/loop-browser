@@ -25,6 +25,7 @@ SETTLE_MS = 1_500
 GATE_PAGE_MAX_CHARS = 1_500
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{} Safari/537.36"
 EXIT_CODES = {"ok": 0, "challenge": 10, "blocked": 11, "authwall": 12, "ratelimited": 13, "error": 2}
+BAD_ARGUMENTS = 5
 
 CHALLENGE_PHRASES = [
     "just a moment", "verify you are human", "prove your humanity", "checking your browser",
@@ -97,7 +98,7 @@ def launch(p, engine: str):
         )
         return ctx, ctx.close
     sys.stderr.write(f"unknown engine: {engine}\n")
-    sys.exit(5)
+    sys.exit(BAD_ARGUMENTS)
 
 
 def cmd_open(url: str, out: Path, engine: str) -> int:
@@ -129,8 +130,14 @@ def cmd_open(url: str, out: Path, engine: str) -> int:
     return EXIT_CODES[verdict.state]
 
 
+class ArgumentParser(argparse.ArgumentParser):
+    def error(self, message: str):
+        self.print_usage(sys.stderr)
+        self.exit(BAD_ARGUMENTS, f"{self.prog}: error: {message}\n")
+
+
 def main(argv: list[str]) -> int:
-    ap = argparse.ArgumentParser(prog="loop_browser.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = ArgumentParser(prog="loop_browser.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("open")
     s.add_argument("url")
